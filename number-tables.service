@@ -1,0 +1,21 @@
+# systemd 服务文件（Linux 服务器用）
+# 1. 把 /opt/number-tables 改成你的实际目录
+# 2. 把 ADMIN_PASSWORD 改成你的密码
+# 3. 复制到 /etc/systemd/system/ 后执行：
+#    sudo systemctl daemon-reload && sudo systemctl enable --now number-tables
+[Unit]
+Description=Number Tables
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/number-tables
+Environment=PORT=3000
+Environment=ADMIN_PASSWORD=请改成你自己的强密码
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

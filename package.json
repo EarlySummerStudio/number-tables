@@ -1,0 +1,14 @@
+{
+  "name": "number-tables",
+  "version": "1.0.0",
+  "description": "数论与数字规律展示网页",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "GPL-3.0-only"
+}
